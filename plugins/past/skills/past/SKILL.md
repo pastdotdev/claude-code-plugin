@@ -22,7 +22,7 @@ Do not search for things the working tree answers. Read the files for those.
 ## How to search
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" search <the user's question, in their own words>
+node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" search <the user's question, in their own words>
 ```
 
 Pass the question as it was asked. The recall runs on meaning, so a rewritten or shortened

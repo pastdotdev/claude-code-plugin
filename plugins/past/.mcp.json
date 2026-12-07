@@ -2,7 +2,7 @@
   "mcpServers": {
     "past": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs", "mcp"]
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs", "mcp"]
     }
   }
 }

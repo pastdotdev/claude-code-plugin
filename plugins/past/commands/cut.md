@@ -8,13 +8,13 @@ Show what would leave the machine for one session. It sends nothing.
 If the user named a session (an id, or its first characters) or a transcript path, run:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" cut <session-or-path> --session ${CLAUDE_SESSION_ID}
+node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" cut <session-or-path> --session ${CLAUDE_SESSION_ID}
 ```
 
 Otherwise run it for the session you are in:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" cut --session ${CLAUDE_SESSION_ID}
+node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" cut --session ${CLAUDE_SESSION_ID}
 ```
 
 The arguments given, if any: `$ARGUMENTS`
@@ -32,7 +32,7 @@ Then, unless the last line says the session is already in past.dev, ask the user
 yes, send exactly the session that was cut, by passing its id from the first line:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" ingest <session-id> --session ${CLAUDE_SESSION_ID}
+node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" ingest <session-id> --session ${CLAUDE_SESSION_ID}
 ```
 
 and relay its output. If they say no, stop there; the session is still sent when it goes idle or

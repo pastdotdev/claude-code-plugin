@@ -22,10 +22,10 @@ jobs:
           node-version: ${{ matrix.node }}
       # Node 16 is the floor. On an older Node the hooks only have to stay silent, so 14 parses it.
       - name: Parses
-        run: node --check plugins/past/bin/past-hook.mjs
+        run: node --check plugins/past/scripts/past-hook.mjs
       - name: Runs with nothing configured
         if: matrix.node != 14
-        run: node plugins/past/bin/past-hook.mjs status
+        run: node plugins/past/scripts/past-hook.mjs status
         env:
           HOME: ${{ runner.temp }}/home
 

@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs\" brief",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs\" brief",
             "statusMessage": "Recalling from past.dev",
             "timeout": 10
           }
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs\" prompt",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs\" prompt",
             "timeout": 5
           }
         ]
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs\" stop",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs\" stop",
             "timeout": 5
           }
         ]
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs\" precompact",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs\" precompact",
             "async": true,
             "timeout": 60
           }
@@ -52,7 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs\" end",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs\" end",
             "async": true,
             "timeout": 5
           }

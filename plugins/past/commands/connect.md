@@ -13,11 +13,11 @@ below, adding the API URL as a third argument when one was given, and `--audienc
 one was:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" connect <project-api-key> <identity> [api-url] [--audience <slug>]
+node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" connect <project-api-key> <identity> [api-url] [--audience <slug>]
 ```
 
 If only an audience was given (`/pastdotdev:connect --audience <slug>`), run
-`node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" connect --audience <slug>`: it changes who sees what
+`node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" connect --audience <slug>`: it changes who sees what
 is sent from now on and keeps the key. `--audience project` goes back to the whole project.
 
 Never repeat the key back, and never write it into a file in the repository.

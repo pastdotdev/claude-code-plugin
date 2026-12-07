@@ -37,7 +37,11 @@ You need Claude Code and Node 16 or later.
    ```
 
    The first line adds this repository as a marketplace. The second line installs the plugin
-   from it.
+   from it. From a terminal, one command does both (Claude Code 2.1.296 or later):
+
+   ```bash
+   claude plugin install pastdotdev --marketplace pastdotdev/claude-code-plugin
+   ```
 
    In the Claude desktop app, or on claude.ai: open **Customize › Plugins**, select **Add › Add
    marketplace** and enter `pastdotdev/claude-code-plugin`, then open **past.dev** and select
@@ -192,7 +196,7 @@ build.
 plugins/past/
   .claude-plugin/plugin.json      the manifest, with the settings form
   hooks/hooks.json                the five hooks
-  bin/past-hook.mjs               the whole plugin: one file, Node 16, no dependencies
+  scripts/past-hook.mjs           the whole plugin: one file, Node 16, no dependencies
   commands/                       /pastdotdev:connect, :status, :cut, :ingest, :backfill
   skills/past/SKILL.md            teaches Claude when to search past.dev
 ```
@@ -209,7 +213,7 @@ how to test a change by hand, for people and agents alike. Before opening a pull
 ```bash
 claude plugin validate .
 claude plugin validate plugins/past
-node --check plugins/past/bin/past-hook.mjs
+node --check plugins/past/scripts/past-hook.mjs
 ```
 
 ## Links
