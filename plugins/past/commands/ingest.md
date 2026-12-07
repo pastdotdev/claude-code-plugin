@@ -9,13 +9,13 @@ the session just read with `/pastdotdev:cut`. The arguments given, if any: `$ARG
 If the user named a session (an id, or its first characters) or a transcript path, run:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" ingest <session-or-path> --session ${CLAUDE_SESSION_ID}
+node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" ingest <session-or-path> --session ${CLAUDE_SESSION_ID}
 ```
 
 Otherwise send the session you are in:
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" ingest --session ${CLAUDE_SESSION_ID}
+node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" ingest --session ${CLAUDE_SESSION_ID}
 ```
 
 The user asked for this send by running the command, so do not ask again. Relay the output as it

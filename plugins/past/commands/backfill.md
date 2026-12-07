@@ -6,7 +6,7 @@ argument-hint: [--all]
 Send every unsent session already on this machine to past.dev. One session is `/pastdotdev:ingest <id>`.
 The arguments given, if any: `$ARGUMENTS`
 
-1. Run `node "${CLAUDE_PLUGIN_ROOT}/bin/past-hook.mjs" backfill --current ${CLAUDE_SESSION_ID}` first.
+1. Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" backfill --current ${CLAUDE_SESSION_ID}` first.
    It sends nothing. It lists each session (date, id, prose size, credits, sittings, first
    prompt) and the total. Each sitting is one data point. The session you are in is always left out: it is sent when it goes idle or ends.
 2. Show the user that list and **ask them to confirm**. Sending history to a server is not

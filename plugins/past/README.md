@@ -11,6 +11,11 @@ gets what was decided before, with dated sources.
 ```
 
 The first line adds this repository as a marketplace. The second line installs the plugin from it.
+From a terminal, one command does both (Claude Code 2.1.296 or later):
+
+```bash
+claude plugin install pastdotdev --marketplace pastdotdev/claude-code-plugin
+```
 
 In the Claude desktop app, or on claude.ai: open **Customize › Plugins**, select **Add › Add
 marketplace** and enter `pastdotdev/claude-code-plugin`, then open **past.dev** and select **Add**.
