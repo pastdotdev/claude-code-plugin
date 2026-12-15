@@ -108,10 +108,11 @@ Without an audience everyone in the project sees what you send. `/pastdotdev:con
 narrows it to an audience from the console; `--audience project` widens it back.
 
 **And a recall tool.** The plugin also serves `past_recall`, on a small MCP server of its own
-(`.mcp.json`, run by the same script). The block before a prompt holds what was recalled for it;
-when the request depends on something that block does not hold, Claude calls `past_recall` with a
-question of its own and reads up to a hundred dated memories, within 2,000 tokens. Each call is one
-recall. Claude Code asks you before the first call: allow it, for the session or for good.
+(`.mcp.json`, run by the same script). The block before a prompt is a first look, matched on the
+prompt as typed. It tells Claude to call `past_recall` with a question of its own before it answers
+or starts work that an earlier decision could bear on, even when the block shows nothing related.
+A call returns up to a hundred dated memories, within 2,000 tokens. Each call is one recall, so a
+prompt that leads to a piece of work usually spends two: the hook's and Claude's own. Claude Code asks you before the first call: allow it, for the session or for good.
 `claude mcp list` shows the server as `plugin:pastdotdev:past`.
 
 The bundled skill teaches Claude when to look history up: ask what was decided, or whether
@@ -194,5 +195,8 @@ After `402 out-of-credits`, the plugin pauses the refused operation and keeps un
 A write refusal does not pause recall. A recall refusal pauses recall separately.
 On later calls, the plugin checks the balance at most once per five minutes for each paused operation.
 The plugin resumes when the balance covers the refused call. The server checks the balance again for each request.
+While an operation is paused, the context before each prompt says so, with the links past.dev sends:
+one to add credits and, on Pay as you go, one to start Flex. Claude passes them on to you.
+`past_recall`, search and `/pastdotdev:status` show the same links.
 Run `/pastdotdev:status --refresh` after you add credits to check the balance now.
 A new API key or API URL starts with no pause from the previous connection.

@@ -1,6 +1,6 @@
 ---
 name: past.dev
-description: Search this project's own history in past.dev — earlier decisions, why something was built a certain way, what was tried before. Use when the user asks what was decided, whether something was attempted already, or why the code looks the way it does, and the answer is not in the working tree.
+description: Search this project's own history in past.dev for earlier decisions, why something was built a certain way and what was tried before. Use when the user asks what was decided, whether something was attempted already, or why the code looks the way it does, and before choosing how to build, name or configure something the team may already have decided.
 ---
 
 # Searching past.dev
@@ -17,16 +17,24 @@ Search when the question is about history rather than about the current code:
 - "Why is this built this way?"
 - "What was the reasoning behind Y?"
 
+Search also before you choose something the team may have decided already, even when nobody asks
+about history: which approach to take, what to name something, a setting, a number, a schedule.
+The recall block in front of a prompt is a first look, matched on the prompt as typed, so an empty
+or unrelated block does not mean past.dev holds nothing.
+
 Do not search for things the working tree answers. Read the files for those.
 
 ## How to search
 
+Call the `past_recall` tool with the question. Where the tool is not available, run:
+
 ```
-node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" search <the user's question, in their own words>
+node "${CLAUDE_PLUGIN_ROOT}/scripts/past-hook.mjs" search <the question>
 ```
 
-Pass the question as it was asked. The recall runs on meaning, so a rewritten or shortened
-question returns worse evidence than the original.
+For a question the user asked, pass it as it was asked: the recall runs on meaning, so a rewritten
+or shortened question returns worse evidence than the original. Before a piece of work, ask what
+the work depends on, in a full sentence.
 
 ## How to use what comes back
 
