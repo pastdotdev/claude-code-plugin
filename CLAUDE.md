@@ -51,7 +51,12 @@ operation in this plugin's part of `state.json`, under `creditPauses`. Each paus
 fingerprint of the connection, the credits the call needed, and when to check the balance next.
 Use `updateState` for every change. A refusal leaves the transcript hashes and the pending sessions
 as they are. `status --refresh` reads `/api/v1/usage` before it clears a pause. A pause on writes
-still lets recall run.
+still lets recall run. A pause also keeps the console links the refusal's `data` names
+(`buyCreditsUrl`, `startFlexUrl`; http or https addresses only). While any pause holds, the block
+before each prompt and the session's brief carry one notice line under the header, with those links
+(`creditNotice`). The notice rides inside the recall block, so it changes nothing that travels
+(rule 2). `past_recall`, `search` and `status` show the same links; with none, they say to add
+credits in the past.dev console, or on Enterprise to ask the account manager.
 
 ## The rules this code keeps
 
@@ -209,9 +214,23 @@ still lets recall run.
     (`isError`), never a crash. Each call makes one recall. Its query is redacted as every query is
     (rule 5) and it reads the same `~/.past/config.json`. Its page (up to a hundred memories within 2,000 tokens, each with
     its moment, a "replaced" mark and the source excerpts) and the prompt hook's ten memories were
-    set by measurement: change them with a measurement. The block before a prompt names the tool in
-    one line, which is how the model learns to call it; the line rides inside a block the script
-    already drops from what it sends (rule 13), so it changes nothing that travels.
+    set by measurement: change them with a measurement.
+    - The block tells the model to call the tool with its own question before it answers or starts
+      work, even when the block shows nothing related. The block at the start of a session says it
+      for the session's requests and the block before a prompt says it for that request. The
+      tool's description and the server's instructions say the same.
+    - Both blocks say it because one is not enough (0.5.3). While the line only named the tool, a
+      model at medium effort called it for a question about history and skipped it before a piece
+      of work, so the code it wrote ignored what the team had decided. With the directive before
+      the prompt alone, it still skipped the tool before a piece of work, in 5 sessions of 6.
+    - When past.dev answers with nothing, both blocks are still printed, with the directive and a
+      line that says nothing came back. When past.dev could not be asked (recall off, no identity,
+      a failed or refused call), nothing is printed: the tool would fail the same way. `recall`
+      returns `null` for that case and an empty list for the other.
+    - Change the wording with a measurement, on more than one model, with prompts that need no
+      recall beside the ones that do.
+    - The lines ride inside a block the script already drops from what it sends (rule 13), so they
+      change nothing that travels.
 16. **A sitting is sent with the connection it was typed under.** For each session,
     `state.json` keeps the connections its prompts were typed under (`connections`). A connection
     is a fingerprint of the key and the address, or empty while the machine has no key. Each has
@@ -273,7 +292,8 @@ at `.json` files.
 Hooks are shell commands and cannot speak MCP, so the plugin writes through the API. Recall comes two ways.
 The hooks inject it on every prompt, whether or not the model would have looked: that
 guarantee is the product. Beside them the plugin serves `past_recall` on a local MCP server,
-so the model can ask again, with its own question, for what the block does not hold. The tool calls
+so the model can ask again, with its own question, for what the block does not hold. The block
+tells it to do so before it answers or starts work (rule 15). The tool calls
 the same `/api/v1/recall` with the project key in `~/.past/config.json`; it needs no MCP server on
 the project's side. MCP alone stays the right surface for Claude web and desktop, where past.dev
 cannot read the conversation and can only be recalled from.
@@ -293,6 +313,8 @@ cannot read the conversation and can only be recalled from.
 - `PUT /api/v1/agent-tokens`: `items` of `id` and `agent`, up to 1,000, with no content. It answers
   how many it kept (`recorded`), how many ids the project does not hold (`unknown`) and how many
   it could not read (`ignored`); a call with no items answers zeros.
+- `402 out-of-credits`: `data.creditsNeeded`, and on deployments that name them
+  `data.buyCreditsUrl` and `data.startFlexUrl`, each a console address or absent.
 - `POST /api/v1/recall`: **`identity` is required**. Recall stays off until `/pastdotdev:connect`
   sets one. The response is one result per document in rank order; the hooks read each result's
   `content` and `occurredAt`, and the tool also its sources' `excerpts` and `metadata.localTime`
